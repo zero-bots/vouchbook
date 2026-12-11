@@ -5,13 +5,13 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	"gno.land/r/zerobots/humanpoll"
-	"gno.land/r/zerobots/vouchbook"
+	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll"
+	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook"
 )
 
 func init(cur realm) {
 	s1, s2, alice := testutils.TestAddress("seed1"), testutils.TestAddress("seed2"), testutils.TestAddress("alice")
-	testing.SetRealm(testing.NewUserRealm(address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")))
+	testing.SetRealm(testing.NewUserRealm(address("g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem")))
 	vouchbook.AddSeed(cross(cur), s1)
 	vouchbook.AddSeed(cross(cur), s2)
 	testing.SetRealm(testing.NewUserRealm(s1))
@@ -35,4 +35,4 @@ func main() {
 // - Yes: 1
 // - No: 1
 //
-// Only addresses trusted in [Vouchbook](/r/zerobots/vouchbook) can vote, one vote each. Call `Vote(true)` or `Vote(false)`.
+// Only addresses trusted in [Vouchbook](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook) can vote, one vote each. Call `Vote(true)` or `Vote(false)`.

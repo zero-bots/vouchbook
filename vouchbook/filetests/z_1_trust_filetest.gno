@@ -5,10 +5,10 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	"gno.land/r/zerobots/vouchbook"
+	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook"
 )
 
-const owner = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+const owner = address("g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem")
 
 var (
 	s1    = testutils.TestAddress("seed1")

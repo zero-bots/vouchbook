@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	"gno.land/r/zerobots/humanpoll"
+	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll"
 )
 
 func init(cur realm) {

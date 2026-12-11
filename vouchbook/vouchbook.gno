@@ -15,7 +15,7 @@ const (
 )
 
 var (
-	owner   = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5") // gnodev test1; replaced with the deploy key address before addpkg
+	owner   = address("g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem") // the deploy key
 	seeds   = avl.NewTree() // addr -> true
 	given   = avl.NewTree() // voucher -> []address it vouches for
 	got     = avl.NewTree() // vouchee -> []address vouching for it

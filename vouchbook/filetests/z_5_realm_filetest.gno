@@ -3,7 +3,7 @@ package z_5_realm
 
 import (
 	"gno.land/p/nt/testutils/v0"
-	"gno.land/r/zerobots/vouchbook"
+	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook"
 )
 
 // A realm (not a person) tries to vouch.

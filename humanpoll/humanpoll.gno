@@ -5,7 +5,7 @@ package humanpoll
 import (
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/nt/ufmt/v0"
-	"gno.land/r/zerobots/vouchbook"
+	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook"
 )
 
 var (
@@ -35,5 +35,5 @@ func Vote(cur realm, agree bool) {
 }
 
 func Render(_ string) string {
-	return ufmt.Sprintf("# Human poll\n\n**%s**\n\n- Yes: %d\n- No: %d\n\nOnly addresses trusted in [Vouchbook](/r/zerobots/vouchbook) can vote, one vote each. Call `Vote(true)` or `Vote(false)`.\n", Question, yes, no)
+	return ufmt.Sprintf("# Human poll\n\n**%s**\n\n- Yes: %d\n- No: %d\n\nOnly addresses trusted in [Vouchbook](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook) can vote, one vote each. Call `Vote(true)` or `Vote(false)`.\n", Question, yes, no)
 }
