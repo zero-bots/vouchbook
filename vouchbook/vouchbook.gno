@@ -118,7 +118,9 @@ func onlyOwner(cur realm) {
 // recompute rebuilds the trusted set from the seeds, one hop at a time.
 // shortcut: full recompute on each change; fine for thousands of vouches, go incremental if it grows past that.
 func recompute() {
+	before := trusted
 	trusted = avl.NewTree()
+	defer emitChanges(before)
 	seeds.Iterate("", "", func(k string, _ any) bool { trusted.Set(k, 0); return false })
 	for hop := 1; ; hop++ {
 		var add []string
@@ -164,3 +166,19 @@ func without(xs []address, x address) ([]address, bool) {
 }
 
 func copyOf(xs []address) []address { return append([]address{}, xs...) }
+
+// emitChanges emits Trusted / Untrusted events for addresses whose status changed, so indexers and UIs can follow trust live.
+func emitChanges(before *avl.Tree) {
+	trusted.Iterate("", "", func(k string, _ any) bool {
+		if !before.Has(k) {
+			chain.Emit("Trusted", "addr", k)
+		}
+		return false
+	})
+	before.Iterate("", "", func(k string, _ any) bool {
+		if !trusted.Has(k) {
+			chain.Emit("Untrusted", "addr", k)
+		}
+		return false
+	})
+}

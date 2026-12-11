@@ -1,0 +1,7 @@
+alice g1yxnc6xagwcx5n90g7ktvfjlxjhk6hvswkj8v4x seed
+bob g1yal23p52sf03lyk846gsgq4asyvv7q7cjeknwf owner-vouch
+carol g1c786dk57rcu4an7ezmsqfz4cyk7naknl8rtykc owner-vouch
+dave g10zs0qqq4eszfjp6s87552l8jmz2qepemgrafdm
+bot1 g1erjn8fcn4xryxkk89xlkq0nwhyhtyhernpuh4y
+bot2 g1044yg2n5453x7yl98g8pfjrzxv8rnc7uwp226c
+bot3 g10n0epkl7dhwer8lv4xczqkauc3sqv799397njx

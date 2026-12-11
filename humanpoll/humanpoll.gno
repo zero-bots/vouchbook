@@ -36,9 +36,9 @@ func Vote(cur realm, agree bool) {
 	}
 }
 
-const vouchbookPath = "/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v1"
 
 func Render(_ string) string {
+	vouchbookPath := "/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/" + vouchbook.Version
 	total := yes + no
 	out := "# <gno-icon name=\"chart-bar\" /> Human poll\n\n## " + Question + "\n\n"
 	out += "One human, one vote. Bots can call this realm all day; their votes bounce. Only addresses trusted in [Vouchbook](" + vouchbookPath + ") count.\n\n"

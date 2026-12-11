@@ -3,7 +3,9 @@ package vouchbook
 import (
 	"strings"
 
+	"gno.land/p/moul/txlink/v0"
 	"gno.land/p/nt/ufmt/v0"
+	"gno.land/r/sys/users"
 )
 
 const repo = "https://github.com/zero-bots/vouchbook"
@@ -18,6 +20,11 @@ func Render(path string) string {
 	}
 	path = strings.TrimSpace(path)
 	if path != "" {
+		if strings.HasPrefix(path, "@") || !address(path).IsValid() {
+			if u, _ := users.ResolveAny(strings.TrimPrefix(path, "@")); u != nil {
+				return renderAddr(u.Addr())
+			}
+		}
 		return renderAddr(address(path))
 	}
 	var b strings.Builder
@@ -44,7 +51,7 @@ func Render(path string) string {
 	b.WriteString("## <gno-icon name=\"check-circle\" /> Vouch for a human\n\nOnly vouch for people you actually know. Your vouches are public.\n\n")
 	b.WriteString("<gno-form exec=\"Vouch\">\n  <gno-input name=\"addr\" type=\"text\" placeholder=\"g1… address of a real person you know\" />\n</gno-form>\n\n")
 	b.WriteString("## <gno-icon name=\"search\" /> Check an address\n\n")
-	b.WriteString("<gno-form path=\"check\">\n  <gno-input name=\"addr\" type=\"text\" placeholder=\"g1… address to check\" />\n</gno-form>\n\n")
+	b.WriteString("<gno-form path=\"check\">\n  <gno-input name=\"addr\" type=\"text\" placeholder=\"g1… address or @username\" />\n</gno-form>\n\n")
 
 	// leaderboard + recent
 	b.WriteString("## <gno-icon name=\"trophy\" /> Top vouchers\n\nPeople who brought the most trusted humans in.\n\n")
@@ -75,7 +82,7 @@ func renderAddr(a address) string {
 	if !a.IsValid() {
 		return "# <gno-icon name=\"close-circle\" /> Not an address\n\nPaste a `g1…` address.\n" + back
 	}
-	out := "# " + short(a) + "\n\n"
+	out := "# " + name(a) + "\n\n"
 	if h := Hops(a); h == 0 {
 		out += "> [!SUCCESS] Trusted human\n> A seed: one of the roots of trust.\n\n"
 	} else if h > 0 {
@@ -83,7 +90,10 @@ func renderAddr(a address) string {
 	} else {
 		out += ufmt.Sprintf("> [!WARNING] Not trusted yet\n> Needs **%d** trusted people to vouch for this address.\n\n", Threshold)
 	}
-	out += "`" + a.String() + "`\n\n## Vouched for by\n\n"
+	out += "`" + a.String() + "`\n\n"
+	out += "<gno-button href=\"" + txlink.Call("Vouch", "addr", a.String()) + "\" label=\"I know this person: vouch\" />\n"
+	out += "<gno-button href=\"" + txlink.Call("Unvouch", "addr", a.String()) + "\" label=\"Take my vouch back\" variant=\"outline\" />\n\n"
+	out += "_Need vouches? Share this page with people who know you._\n\n## Vouched for by\n\n"
 	vs := Vouchers(a)
 	if len(vs) == 0 {
 		out += "_Nobody yet._\n"
@@ -152,7 +162,18 @@ func short(a address) string {
 	return s[:8] + "…" + s[len(s)-4:]
 }
 
-func link(a address) string { return "[" + short(a) + "](" + realmPath() + ":" + a.String() + ")" }
+// name shows @username from r/sys/users when the address has one.
+func name(a address) string {
+	if u := users.ResolveAddress(a); u != nil {
+		return "@" + u.Name()
+	}
+	return short(a)
+}
 
-func realmPath() string { return "/r/" + owner.String() + "/vouchbook/v1" }
-func pollPath() string  { return "/r/" + owner.String() + "/humanpoll/v1" }
+func link(a address) string { return "[" + name(a) + "](" + realmPath() + ":" + a.String() + ")" }
+
+// Version is the path suffix this code is deployed under; deploy.sh sets it.
+const Version = "v1"
+
+func realmPath() string { return "/r/" + owner.String() + "/vouchbook/" + Version }
+func pollPath() string  { return "/r/" + owner.String() + "/humanpoll/" + Version }

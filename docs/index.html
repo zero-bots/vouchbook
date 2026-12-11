@@ -180,7 +180,7 @@ footer a:hover{color:var(--lime)}
   <h2 class="sh rv">Gate anything to humans</h2>
   <p class="sub rv">One import. Works in any realm.</p>
   <div class="rv" style="max-width:760px;margin:30px auto 0">
-<pre id="code"><button class="btn sm ghost copy" id="copy">Copy</button><span class="k">import</span> <span class="s" id="imp">"gno.land/r/…/vouchbook/v1"</span>
+<pre id="code"><button class="btn sm ghost copy" id="copy">Copy</button><span class="k">import</span> <span class="s" id="imp">"gno.land/r/…/vouchbook/v2"</span>
 
 <span class="k">func</span> Claim(cur realm) {
     caller := cur.Previous().Address()
@@ -205,7 +205,7 @@ footer a:hover{color:var(--lime)}
 
 <script>
 const OWNER = "g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem";
-const VB = `gno.land/r/${OWNER}/vouchbook/v1`, POLL = `gno.land/r/${OWNER}/humanpoll/v1`;
+const VB = `gno.land/r/${OWNER}/vouchbook/v2`, POLL = `gno.land/r/${OWNER}/humanpoll/v2`;
 const WEB = "https://onyx.testnets.gno.land";
 const RPCS = ["https://rpc.onyx.testnets.gno.land:443", "https://rpc.latest.testnets.gno.land:443"];
 const $ = s => document.querySelector(s);
@@ -213,9 +213,9 @@ const short = a => a.length > 14 ? a.slice(0, 8) + "…" + a.slice(-4) : a;
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const isAddr = a => /^g1[02-9ac-hj-np-z]{38}$/.test(a);
 
-$("#vouchBtn").href = `${WEB}/r/${OWNER}/vouchbook/v1$help&func=Vouch`;
-$("#voteBtn").href = `${WEB}/r/${OWNER}/humanpoll/v1$help&func=Vote`;
-$("#realmLink").href = `${WEB}/r/${OWNER}/vouchbook/v1`;
+$("#vouchBtn").href = `${WEB}/r/${OWNER}/vouchbook/v2$help&func=Vouch`;
+$("#voteBtn").href = `${WEB}/r/${OWNER}/humanpoll/v2$help&func=Vote`;
+$("#realmLink").href = `${WEB}/r/${OWNER}/vouchbook/v2`;
 $("#imp").textContent = `"${VB}"`;
 
 // Render a realm path through the chain's RPC (vm/qrender), trying each RPC with a timeout.
@@ -291,7 +291,7 @@ async function check(a) {
     out.innerHTML = `<h4>${trusted ? "✓ Trusted human" : "Not trusted yet"}</h4>` +
       (trusted ? (hops ? `${hops} hop(s) from a seed.` : "A seed: one of the roots of trust.") : "Needs 2 trusted people to vouch for this address.") +
       `<br><span class="mute">Vouched for by ${vs.length ? vs.map(short).join(", ") : "nobody yet"}.</span>` +
-      `<br><a class="lime" href="${WEB}/r/${OWNER}/vouchbook/v1:${a}" target="_blank" rel="noopener">See it on Gno.land →</a>`;
+      `<br><a class="lime" href="${WEB}/r/${OWNER}/vouchbook/v2:${a}" target="_blank" rel="noopener">See it on Gno.land →</a>`;
   } catch (e) { out.className = "result no"; out.textContent = "The testnet didn't answer. Try again in a moment."; }
 }
 $("#checkForm").addEventListener("submit", e => { e.preventDefault(); check($("#addr").value); });
