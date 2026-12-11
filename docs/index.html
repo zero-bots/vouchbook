@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vouchbook · a human web of trust on Gno.land</title>
+<meta name="description" content="Bots are cheap. Humans who vouch for each other are not. An on-chain web of trust any Gno.land realm can check.">
+<meta name="theme-color" content="#0A0C0F">
+<meta property="og:title" content="Vouchbook · a human web of trust on Gno.land">
+<meta property="og:description" content="Bots are cheap. Humans who vouch for each other are not.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z' fill='%23C6FF3D'/%3E%3Cpath d='m10 16 4 4 8-8' stroke='%23000' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0C0F;--card:#0E1116;--card2:#11151B;--line:#1E242D;--ink:#F2F4F7;--mute:#9AA3B0;--dim:#7C8592;--lime:#C6FF3D;--coral:#FF6B5A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 600px at 85% 0%,#c6ff3d1c,transparent 60%),radial-gradient(700px 500px at 0% 55%,#c6ff3d0e,transparent 60%),linear-gradient(#ffffff07 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/56px 56px,var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1.08}
+a{color:inherit;text-decoration:none}
+code,.mono{font-family:'JetBrains Mono',monospace}
+.wrap{width:min(1120px,100% - 2*clamp(18px,4vw,56px));margin:0 auto}
+.mute{color:var(--mute)}.lime{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--lime);color:#000;font:700 15px Inter,sans-serif;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #c6ff3d40}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #2A313C}.btn.ghost:hover{border-color:#c6ff3d80;box-shadow:none}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:20;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+header.solid{background:#000b;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:#ffffff12}
+header .wrap{display:flex;align-items:center;height:64px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px 'Space Grotesk'}
+.logo svg{width:26px;height:26px}
+nav{display:flex;gap:26px;margin-left:auto;font-size:14px;color:#C9CED6;font-weight:500}
+nav a:hover{color:var(--lime)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid #2A313C;font-size:12px;color:var(--mute);background:#0E1116cc}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #c6ff3d88;animation:pulse 2s infinite}
+.dot.off{background:var(--dim);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #c6ff3d00}100%{box-shadow:0 0 0 0 #c6ff3d00}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:min(820px,100svh);padding:110px 0 50px}
+.hero h1{font-size:clamp(38px,5.2vw,60px)}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin:22px 0 30px;max-width:540px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.graph{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center;border-radius:32px;background:radial-gradient(closest-side,#c6ff3d14,transparent),var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 120px #c6ff3d14}
+.graph canvas{width:100%;height:100%;display:block}
+.legend{position:absolute;left:16px;bottom:14px;display:flex;gap:14px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+section{padding:90px 0}
+.sh{font-size:clamp(30px,4vw,46px);text-align:center}
+.sub{text-align:center;color:var(--mute);font-size:17px;margin:12px auto 0;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-10px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;overflow:hidden}
+.card.glow::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70%;height:100%;background:radial-gradient(closest-side,#c6ff3d26,transparent);pointer-events:none}
+.stat b{display:block;font:700 clamp(38px,5vw,54px)/1 'Space Grotesk';letter-spacing:-.04em}
+.stat span{color:var(--mute);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+.step .n{font:600 13px 'JetBrains Mono';color:var(--lime);border:1px solid #c6ff3d55;border-radius:999px;padding:3px 10px;display:inline-block;margin-bottom:16px}
+.step h3{font-size:22px;margin-bottom:8px}.step p{color:var(--mute);font-size:15px}
+.callout{margin-top:14px;display:flex;gap:16px;align-items:center;border-color:#c6ff3d33;background:linear-gradient(90deg,#c6ff3d10,transparent 60%),var(--card)}
+.callout .big{font:700 30px 'Space Grotesk';color:var(--lime);white-space:nowrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:46px}
+.check{display:flex;gap:10px;margin-top:16px}
+.check input{flex:1;min-width:0;height:48px;border-radius:999px;border:1px solid #2A313C;background:#07090C;color:var(--ink);padding:0 18px;font:14px 'JetBrains Mono'}
+.result{margin-top:16px;min-height:64px;border-radius:16px;padding:14px 16px;background:var(--card2);border:1px solid var(--line);font-size:14px;color:var(--mute);transition:border-color .3s}
+.result.ok{border-color:#c6ff3d88;color:var(--ink)}.result.no{border-color:#ff6b5a88;color:var(--ink)}
+.result h4{font:600 17px 'Space Grotesk';margin-bottom:4px}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.tbl td{padding:10px 6px;border-top:1px solid var(--line)}
+.tbl td:last-child{text-align:right;color:var(--lime);font-weight:600}
+.tbl a{font-family:'JetBrains Mono';color:var(--ink)}.tbl a:hover{color:var(--lime)}
+.empty{color:var(--dim);font-size:14px;margin-top:14px}
+.feed{list-style:none;margin-top:14px;font:13px 'JetBrains Mono'}
+.feed li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);animation:slide .5s both}
+.feed li span{color:var(--lime)}
+@keyframes slide{from{opacity:0;transform:translateX(-10px)}}
+.poll .q{font:600 22px 'Space Grotesk';margin:6px 0 18px}
+.bar{margin:10px 0}.bar .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.bar .tr{height:12px;border-radius:999px;background:#1B2029;overflow:hidden}
+.bar .fill{height:100%;width:0;border-radius:999px;background:var(--lime);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar.no .fill{background:#5b6472}
+pre{position:relative;background:#07090C;border:1px solid var(--line);border-radius:18px;padding:20px;overflow:auto;font:13.5px/1.7 'JetBrains Mono';color:#d6dbe2;margin-top:16px}
+pre .k{color:var(--lime)}pre .s{color:#8fd3ff}
+.copy{position:absolute;top:12px;right:12px}
+footer{border-top:1px solid #ffffff12;padding:34px 0 50px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a:hover{color:var(--lime)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--lime);color:#000;font-weight:700;padding:10px 18px;border-radius:999px;transition:transform .4s;z-index:30}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:900px){
+  nav{display:none}.hero{grid-template-columns:1fr;padding-top:96px;min-height:auto;text-align:center}
+  .hero p.lead{margin-left:auto;margin-right:auto}.ctas{justify-content:center}
+  .graph{max-width:420px}.steps,.split{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+@media (max-width:560px){
+  .stats{grid-template-columns:1fr}.stat{display:flex;align-items:baseline;gap:14px}
+  .callout{flex-direction:column;align-items:flex-start}.check{flex-direction:column}.check .btn{width:100%}
+  header .pill .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Vouchbook home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="#C6FF3D"/><path d="m10 16 4 4 8-8" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Vouchbook</a>
+  <nav><a href="#how">How it works</a><a href="#check">Check</a><a href="#poll">Poll</a><a href="#build">Build</a></nav>
+  <span class="pill" id="net"><i class="dot off" id="netdot"></i><span>Testnet</span></span>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <span class="pill rv"><i class="dot"></i>Live on Gno.land · onyx-1</span>
+    <h1 class="rv" style="margin-top:20px">Bots are cheap.<br><span class="lime">Humans who vouch</span><br>for each other are not.</h1>
+    <p class="lead rv">An on-chain web of trust. Real people vouch for real people, and any Gno.land realm can ask one question before an airdrop, a vote or a reward: <b style="color:var(--ink)">is this a human?</b></p>
+    <div class="ctas rv">
+      <a class="btn" id="vouchBtn" target="_blank" rel="noopener">Vouch for a human →</a>
+      <a class="btn ghost" href="#check">Check an address</a>
+    </div>
+  </div>
+  <div class="graph rv" aria-label="Animation: trust spreads from seeds to people; a ring of bots stays grey">
+    <canvas id="cv"></canvas>
+    <div class="legend"><span><i style="background:#C6FF3D"></i>trusted</span><span><i style="background:#F2F4F7"></i>waiting</span><span><i style="background:#FF6B5A"></i>bot ring</span></div>
+  </div>
+</div>
+
+<div class="wrap stats">
+  <div class="card glow stat rv"><b data-k="humans">–</b><span>Trusted humans</span></div>
+  <div class="card glow stat rv"><b data-k="vouches">–</b><span>Vouches made</span></div>
+  <div class="card glow stat rv"><b data-k="seeds">–</b><span>Seeds of trust</span></div>
+</div>
+
+<section id="how"><div class="wrap">
+  <h2 class="sh rv">How it works</h2>
+  <p class="sub rv">Three rules. No personal data, no off-chain oracle, just people who know each other.</p>
+  <div class="steps">
+    <div class="card step rv"><span class="n">01</span><h3>Seeds start it</h3><p>A few addresses already known to be human are the roots of trust.</p></div>
+    <div class="card step rv"><span class="n">02</span><h3>Humans vouch</h3><p>Each person has <b>3</b> vouches to give. No self-vouching, and bots or scripts can't vouch at all.</p></div>
+    <div class="card step rv"><span class="n">03</span><h3>Trust spreads</h3><p><b>2</b> trusted vouches make you trusted. Take a vouch back and the trust built on it falls away.</p></div>
+  </div>
+  <div class="card callout rv"><span class="big">0 trust</span><p class="mute">That's what a ring of 1,000 fresh wallets vouching for each other gets. Trust only flows from the seeds, so a bot farm has nothing to grow from.</p></div>
+</div></section>
+
+<section id="check"><div class="wrap">
+  <h2 class="sh rv">Is this a human?</h2>
+  <p class="sub rv">Paste any Gno address. The answer comes straight from the chain.</p>
+  <div class="split">
+    <div class="card rv">
+      <h3>Check an address</h3>
+      <form class="check" id="checkForm"><input id="addr" placeholder="g1…" autocomplete="off" spellcheck="false" aria-label="Gno address"><button class="btn">Check</button></form>
+      <div class="result" id="result" aria-live="polite">Results show here.</div>
+    </div>
+    <div class="card rv">
+      <h3>Top vouchers</h3>
+      <p class="mute" style="font-size:14px">People who brought the most trusted humans in.</p>
+      <div id="board"><p class="empty">Loading from chain…</p></div>
+    </div>
+  </div>
+  <div class="card rv" style="margin-top:14px">
+    <h3>Latest vouches</h3>
+    <ul class="feed" id="feed"><li class="mute">Loading from chain…</li></ul>
+  </div>
+</div></section>
+
+<section id="poll"><div class="wrap">
+  <h2 class="sh rv">One human, one vote</h2>
+  <p class="sub rv">Human poll imports Vouchbook. Bots can call it all day; their votes bounce.</p>
+  <div class="card glow poll rv" style="max-width:720px;margin:46px auto 0">
+    <span class="pill">Live poll</span>
+    <p class="q" id="pq">Loading…</p>
+    <div class="bar"><div class="t"><span>Yes</span><span id="py">–</span></div><div class="tr"><div class="fill" id="pyf"></div></div></div>
+    <div class="bar no"><div class="t"><span>No</span><span id="pn">–</span></div><div class="tr"><div class="fill" id="pnf"></div></div></div>
+    <div class="ctas" style="margin-top:20px"><a class="btn sm" id="voteBtn" target="_blank" rel="noopener">Vote on Gno.land →</a></div>
+  </div>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <h2 class="sh rv">Gate anything to humans</h2>
+  <p class="sub rv">One import. Works in any realm.</p>
+  <div class="rv" style="max-width:760px;margin:30px auto 0">
+<pre id="code"><button class="btn sm ghost copy" id="copy">Copy</button><span class="k">import</span> <span class="s" id="imp">"gno.land/r/…/vouchbook/v1"</span>
+
+<span class="k">func</span> Claim(cur realm) {
+    caller := cur.Previous().Address()
+    <span class="k">if</span> !vouchbook.IsTrusted(caller) {
+        panic(<span class="s">"humans only"</span>)
+    }
+    <span class="dim">// … your airdrop, vote or reward</span>
+}</pre>
+    <div class="ctas" style="justify-content:center;margin-top:24px">
+      <a class="btn ghost sm" href="https://github.com/zero-bots/vouchbook" target="_blank" rel="noopener">Source on GitHub</a>
+      <a class="btn ghost sm" id="realmLink" target="_blank" rel="noopener">Realm on Gno.land</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Vouchbook · made by the ZeroBots developer · <a href="mailto:contact@zerobots.network">contact@zerobots.network</a></span>
+  <span>Open source (MIT). Not affiliated with or endorsed by Gno.land.</span>
+</div></footer>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+const OWNER = "g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem";
+const VB = `gno.land/r/${OWNER}/vouchbook/v1`, POLL = `gno.land/r/${OWNER}/humanpoll/v1`;
+const WEB = "https://onyx.testnets.gno.land";
+const RPCS = ["https://rpc.onyx.testnets.gno.land:443", "https://rpc.latest.testnets.gno.land:443"];
+const $ = s => document.querySelector(s);
+const short = a => a.length > 14 ? a.slice(0, 8) + "…" + a.slice(-4) : a;
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const isAddr = a => /^g1[02-9ac-hj-np-z]{38}$/.test(a);
+
+$("#vouchBtn").href = `${WEB}/r/${OWNER}/vouchbook/v1$help&func=Vouch`;
+$("#voteBtn").href = `${WEB}/r/${OWNER}/humanpoll/v1$help&func=Vote`;
+$("#realmLink").href = `${WEB}/r/${OWNER}/vouchbook/v1`;
+$("#imp").textContent = `"${VB}"`;
+
+// Render a realm path through the chain's RPC (vm/qrender), trying each RPC with a timeout.
+async function render(path, snap) {
+  const data = btoa(unescape(encodeURIComponent(path)));
+  for (const rpc of RPCS) {
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(`${rpc}/abci_query?path=%22vm/qrender%22&data=%22${data}%22`, { signal: ctl.signal });
+      clearTimeout(t);
+      const j = await r.json(), b = j.result.response.ResponseBase;
+      if (b.Data) { setNet(true); return decodeURIComponent(escape(atob(b.Data))); }
+    } catch (e) { /* try the next RPC */ }
+  }
+  setNet(false);
+  // The RPC is sometimes slow; fall back to the snapshot a GitHub Action takes every few minutes.
+  if (snap) { const r = await fetch(snap, { cache: "no-store" }); if (r.ok) return r.text(); }
+  throw new Error("chain unreachable");
+}
+function setNet(ok) { $("#netdot").className = "dot" + (ok ? "" : " off"); }
+
+const addrsIn = s => [...s.matchAll(/:(g1[0-9a-z]{38})\)/g)].map(m => m[1]);
+function countUp(el, to) {
+  const from = +el.dataset.v || 0; el.dataset.v = to;
+  const t0 = performance.now(), d = 1100;
+  (function f(t) { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * e).toLocaleString(); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+const link = a => `<a href="#check" data-a="${a}">${short(a)}</a>`;
+
+// Show the snapshot at once, then replace it with live chain data when the RPC answers.
+async function load(path, snap, show) {
+  fetch(snap, { cache: "no-store" }).then(r => r.ok && r.text()).then(t => t && !show.live && show(t)).catch(() => {});
+  const md = await render(path, snap); show.live = true; show(md);
+}
+async function loadHome() {
+  try { await load(VB + ":", "data/home.md", showHome); }
+  catch (e) { setTimeout(loadHome, 8000); }
+}
+function showHome(md) {
+  {
+    const nums = [...md.matchAll(/^### <gno-icon name="[a-z-]+" \/> (\d+)/gm)].map(m => +m[1]);
+    ["humans", "vouches", "seeds"].forEach((k, i) => nums[i] != null && countUp($(`[data-k=${k}]`), nums[i]));
+    const sec = (h) => { const i = md.indexOf(h); if (i < 0) return ""; const j = md.indexOf("\n## ", i + 4); return md.slice(i, j < 0 ? undefined : j); };
+    const rows = sec("Top vouchers").split("\n").filter(l => /^\| \d+ \|/.test(l));
+    $("#board").innerHTML = rows.length ? `<table class="tbl">${rows.map(l => { const c = l.split("|").map(s => s.trim()); const a = addrsIn(l)[0]; return `<tr><td class="mono">#${esc(c[1])}</td><td>${link(a)}</td><td>${esc(c[3])} humans</td></tr>`; }).join("")}</table>` : `<p class="empty">No one yet. Vouch for someone you know and top the board.</p>`;
+    const feed = sec("Latest vouches").split("\n").filter(l => l.includes("→")).map(addrsIn).filter(p => p.length === 2);
+    $("#feed").innerHTML = feed.length ? feed.map((p, i) => `<li style="animation-delay:${i * 60}ms">${link(p[0])}<span>vouched for</span>${link(p[1])}</li>`).join("") : `<li class="mute">No vouches yet. Be the first!</li>`;
+  }
+}
+async function loadPoll() {
+  try { await load(POLL + ":", "data/poll.md", showPoll); }
+  catch (e) { setTimeout(loadPoll, 8000); }
+}
+function showPoll(md) {
+  {
+    const q = md.match(/^## (.+)$/m); if (q) $("#pq").textContent = q[1];
+    const y = +(md.match(/### Yes: (\d+)/) || [0, 0])[1], n = +(md.match(/### No: (\d+)/) || [0, 0])[1], t = y + n;
+    const py = t ? Math.round(y * 100 / t) : 0, pn = t ? 100 - py : 0;
+    $("#py").textContent = `${y} · ${py}%`; $("#pn").textContent = `${n} · ${pn}%`;
+    requestAnimationFrame(() => { $("#pyf").style.width = py + "%"; $("#pnf").style.width = pn + "%"; });
+  }
+}
+async function check(a) {
+  const out = $("#result"); a = a.trim();
+  if (!isAddr(a)) { out.className = "result no"; out.innerHTML = "<h4>Not a Gno address</h4>Paste an address that starts with g1."; return; }
+  out.className = "result"; out.textContent = "Asking the chain…";
+  try {
+    const md = await render(VB + ":" + a);
+    const trusted = md.includes("[!SUCCESS]"), hops = (md.match(/(\d+) hop/) || [])[1];
+    const by = md.split("## Vouched for by")[1]?.split("## Vouches for")[0] || "";
+    const vs = addrsIn(by);
+    out.className = "result " + (trusted ? "ok" : "no");
+    out.innerHTML = `<h4>${trusted ? "✓ Trusted human" : "Not trusted yet"}</h4>` +
+      (trusted ? (hops ? `${hops} hop(s) from a seed.` : "A seed: one of the roots of trust.") : "Needs 2 trusted people to vouch for this address.") +
+      `<br><span class="mute">Vouched for by ${vs.length ? vs.map(short).join(", ") : "nobody yet"}.</span>` +
+      `<br><a class="lime" href="${WEB}/r/${OWNER}/vouchbook/v1:${a}" target="_blank" rel="noopener">See it on Gno.land →</a>`;
+  } catch (e) { out.className = "result no"; out.textContent = "The testnet didn't answer. Try again in a moment."; }
+}
+$("#checkForm").addEventListener("submit", e => { e.preventDefault(); check($("#addr").value); });
+document.addEventListener("click", e => { const a = e.target.closest("[data-a]"); if (a) { $("#addr").value = a.dataset.a; check(a.dataset.a); } });
+$("#copy").addEventListener("click", () => {
+  navigator.clipboard?.writeText($("#code").innerText.replace(/^Copy\s*/, "")).then(() => { const t = $("#toast"); t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1400); });
+});
+
+// Header and scroll reveal.
+addEventListener("scroll", () => $("#hdr").classList.toggle("solid", scrollY > 20), { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+
+// Trust-graph animation: lime trust flows from seeds; the coral bot ring never lights up.
+(function graph() {
+  const cv = $("#cv"), cx = cv.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, nodes, edges, t0 = performance.now();
+  function build() {
+    const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    const P = (x, y, k, hop) => ({ x: x * W, y: y * H, k, hop, ph: Math.random() * 6.28 });
+    nodes = [P(.22, .25, "seed", 0), P(.5, .16, "seed", 0), P(.33, .48, "h", 1), P(.62, .4, "h", 1), P(.2, .7, "h", 2), P(.48, .7, "h", 2), P(.74, .64, "h", 3),
+      P(.8, .2, "bot"), P(.9, .34, "bot"), P(.76, .36, "bot"), P(.88, .12, "bot")];
+    edges = [[0, 2], [1, 2], [1, 3], [0, 3], [2, 4], [3, 4], [2, 5], [3, 5], [5, 6], [4, 6], [7, 8], [8, 9], [9, 7], [10, 7], [10, 8]];
+  }
+  function frame(now) {
+    const t = (now - t0) / 1000, cyc = reduce ? 99 : (t % 9);
+    cx.clearRect(0, 0, W, H);
+    const lit = n => n.k === "seed" || (n.k === "h" && cyc > n.hop * 1.6);
+    for (const [a, b] of edges) {
+      const A = nodes[a], B = nodes[b], on = lit(A) && lit(B) && A.k !== "bot";
+      cx.strokeStyle = A.k === "bot" ? "#ff6b5a55" : on ? "#c6ff3dcc" : "#2a313c"; cx.lineWidth = on ? 2 : 1.2;
+      cx.beginPath(); cx.moveTo(A.x, A.y); cx.lineTo(B.x, B.y); cx.stroke();
+      if (on && !reduce) { const p = (t * .6 + a * .13) % 1; cx.fillStyle = "#C6FF3D"; cx.beginPath(); cx.arc(A.x + (B.x - A.x) * p, A.y + (B.y - A.y) * p, 2.2, 0, 6.28); cx.fill(); }
+    }
+    for (const n of nodes) {
+      const y = n.y + (reduce ? 0 : Math.sin(t * 1.2 + n.ph) * 3), on = lit(n), r = n.k === "seed" ? 11 : 8;
+      if (on) { cx.fillStyle = "#c6ff3d22"; cx.beginPath(); cx.arc(n.x, y, r + 9, 0, 6.28); cx.fill(); }
+      cx.fillStyle = n.k === "bot" ? "#FF6B5A" : on ? "#C6FF3D" : "#F2F4F7"; cx.beginPath(); cx.arc(n.x, y, r, 0, 6.28); cx.fill();
+      if (n.k === "seed") { cx.fillStyle = "#000"; cx.font = "700 10px Inter"; cx.textAlign = "center"; cx.fillText("S", n.x, y + 3.5); }
+    }
+    requestAnimationFrame(frame);
+  }
+  build(); addEventListener("resize", build); requestAnimationFrame(frame);
+})();
+
+loadHome(); loadPoll();
+setInterval(() => { if (!document.hidden) { loadHome(); loadPoll(); } }, 30000);
+</script>
+</body>
+</html>

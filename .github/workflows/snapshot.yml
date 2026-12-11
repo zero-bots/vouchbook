@@ -1,0 +1,18 @@
+name: snapshot
+# Saves the realms' rendered pages so the web page has data when the testnet RPC is slow.
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          B=https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem
+          get() { curl -fsS -m 30 -H "Accept: text/markdown" "$B/$1" -o "$2.tmp" && mv "$2.tmp" "$2"; }
+          get vouchbook/v1 docs/data/home.md || true
+          get humanpoll/v1 docs/data/poll.md || true
+          git config user.name zero-bots; git config user.email contact@zerobots.network
+          git add docs/data && git diff --cached --quiet || (git commit -m "snapshot" && git push)
