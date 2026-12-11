@@ -7,7 +7,16 @@ A human web of trust on Gno.land. Bots are cheap; people who vouch for each othe
 - Any realm can use it: `vouchbook.IsTrusted(addr)`, `vouchbook.Hops(addr)`, `vouchbook.Vouchers(addr)`.
 - `humanpoll` is a small example: a poll only trusted people can vote in.
 
+## Live
+
+- Testnet (onyx-1): https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook and https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll
+- Mainnet (gnoland-1): coming soon
+
 Pages in gnoweb: `/r/<ns>/vouchbook` (home) and `/r/<ns>/vouchbook:<g1 address>` (lookup).
+
+## Deploy
+
+`bash ./deploy.sh testnet|mainnet [packages]` signs with the local gnokey key named `vouchbook` (gnokey asks for its password).
 
 ## Develop
 
