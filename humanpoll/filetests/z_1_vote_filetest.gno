@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
-	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll"
-	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook"
+	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v1"
+	"gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v1"
 )
 
 func init(cur realm) {
@@ -28,11 +28,40 @@ func main() {
 }
 
 // Output:
-// # Human poll
+// # <gno-icon name="chart-bar" /> Human poll
 //
-// **Should Gno.land apps check for real humans before airdrops?**
+// ## Should Gno.land apps check for real humans before airdrops?
 //
-// - Yes: 1
-// - No: 1
+// One human, one vote. Bots can call this realm all day; their votes bounce. Only addresses trusted in [Vouchbook](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v1) count.
 //
-// Only addresses trusted in [Vouchbook](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook) can vote, one vote each. Call `Vote(true)` or `Vote(false)`.
+// <gno-columns>
+// <gno-frame>
+//
+// ### Yes: 1
+//
+// `██████████░░░░░░░░░░` 50%
+//
+// </gno-frame>
+// <gno-columns-sep>
+// <gno-frame>
+//
+// ### No: 1
+//
+// `██████████░░░░░░░░░░` 50%
+//
+// </gno-frame>
+// </gno-columns>
+//
+// **2** verified human vote(s) so far.
+//
+// ## <gno-icon name="check-circle" /> Cast your vote
+//
+// <gno-form exec="Vote">
+//   <gno-input name="agree" type="radio" value="true" placeholder="Yes" />
+//   <gno-input name="agree" type="radio" value="false" placeholder="No" />
+// </gno-form>
+//
+// > [!INFO] Not trusted yet?
+// > Ask 2 trusted people to vouch for you in [Vouchbook](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v1). It takes one transaction each.
+//
+// <gno-button href="/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v1" label="Open Vouchbook" variant="outline" />

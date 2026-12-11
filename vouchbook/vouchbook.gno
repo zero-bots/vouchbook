@@ -24,6 +24,12 @@ var (
 	total   int             // vouches ever made
 )
 
+// The deployer is the first seed, so the web has a root from block one.
+func init() {
+	seeds.Set(owner.String(), true)
+	recompute()
+}
+
 // Vouch says: I know the person behind addr is a real human.
 func Vouch(cur realm, addr address) {
 	from := caller(cur)
