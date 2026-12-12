@@ -22,11 +22,11 @@ read -r -s -p "Nhập mật khẩu ví (sẽ không hiện): " PASS; echo
 tx() {
   local what=$1; shift
   echo "== $what =="
-  for try in 1 2 3 4; do
+  for try in $(seq 1 12); do
     printf '%s\n' "$PASS" | $GNOKEY maketx "$@" -gas-fee 30000ugnot -chainid "$CHAIN" -remote "$RPC" -insecure-password-stdin vouchbook 2>&1 | tee /tmp/zb-deploy.log | grep -E "^OK!|Error|Data:|already exists" | head -3
     grep -q "^OK!" /tmp/zb-deploy.log && { sleep 8; return 0; }
     grep -qE "deadline exceeded|unable to send request|signature verification" /tmp/zb-deploy.log || return 1
-    echo "RPC chậm, thử lại sau 15 giây ($try/4)..."; sleep 15
+    echo "RPC chậm, thử lại sau 10 giây ($try/12)..."; sleep 10
   done
   return 1
 }
