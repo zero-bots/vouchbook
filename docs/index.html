@@ -213,8 +213,7 @@ footer a:hover{color:var(--lime)}
 
 <script>
 const OWNER = "g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem";
-// humanpoll stays on v1 until humanpoll/v2 is deployed.
-const VB = `gno.land/r/${OWNER}/vouchbook/v2`, POLL = `gno.land/r/${OWNER}/humanpoll/v1`;
+const VB = `gno.land/r/${OWNER}/vouchbook/v2`, POLL = `gno.land/r/${OWNER}/humanpoll/v2`;
 const WEB = "https://onyx.testnets.gno.land";
 const RPCS = ["https://rpc.onyx.testnets.gno.land:443", "https://rpc.latest.testnets.gno.land:443"];
 const $ = s => document.querySelector(s);
@@ -223,7 +222,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&
 const isAddr = a => /^g1[02-9ac-hj-np-z]{38}$/.test(a);
 
 $("#vouchBtn").href = `${WEB}/r/${OWNER}/vouchbook/v2$help&func=Vouch`;
-$("#voteBtn").href = `${WEB}/r/${OWNER}/humanpoll/v1$help&func=Vote`;
+$("#voteBtn").href = `${WEB}/r/${OWNER}/humanpoll/v2$help&func=Vote`;
 $("#realmLink").href = `${WEB}/r/${OWNER}/vouchbook/v2`;
 $("#imp").textContent = `"${VB}"`;
 

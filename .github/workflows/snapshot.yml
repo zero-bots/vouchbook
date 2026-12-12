@@ -13,6 +13,6 @@ jobs:
           B=https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem
           get() { curl -fsS -m 30 -H "Accept: text/markdown" "$B/$1" -o "$2.tmp" && mv "$2.tmp" "$2"; }
           get vouchbook/v2 docs/data/home.md || true
-          get humanpoll/v1 docs/data/poll.md || true
+          get humanpoll/v2 docs/data/poll.md || true
           git config user.name zero-bots; git config user.email contact@zerobots.network
           git add docs/data && git diff --cached --quiet || (git commit -m "snapshot" && git push)
