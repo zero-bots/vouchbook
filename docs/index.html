@@ -37,7 +37,7 @@ nav a:hover{color:var(--lime)}
 .mode{display:inline-flex;border:1px solid #2A313C;border-radius:999px;padding:3px;gap:2px;font-size:12px}
 .mode a{padding:4px 12px;border-radius:999px;color:var(--mute)}.mode a.on{background:var(--lime);color:#000;font-weight:700}
 .demobar{position:fixed;inset:64px 0 auto;z-index:19;background:#2a2208;border-bottom:1px solid #ffc14555;color:#ffd77a;font-size:14px;text-align:center;padding:9px 16px}
-.demobar a{color:#fff;text-decoration:underline;margin-left:6px}.demobar button{margin-left:10px;background:none;border:1px solid #ffc14588;color:#ffd77a;border-radius:999px;padding:3px 12px;font:600 12px Inter;cursor:pointer}
+.demobar a{color:#fff;text-decoration:underline;margin-left:6px;white-space:nowrap}.demobar button{margin-left:10px;background:none;border:1px solid #ffc14588;color:#ffd77a;border-radius:999px;padding:3px 12px;font:600 12px Inter;cursor:pointer}
 body.demo main{padding-top:40px}body.demo #net{display:none}
 @media (max-width:760px){.demobar{font-size:12.5px;padding:7px 12px}.demobar .long{display:none}}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #c6ff3d88;animation:pulse 2s infinite}
@@ -120,7 +120,7 @@ footer a:hover{color:var(--lime)}
 <main id="top">
 <div class="wrap hero">
   <div>
-    <span class="pill rv"><i class="dot"></i>Live on Gno.land · onyx-1</span>
+    <span class="pill rv" id="heroPill"><i class="dot"></i>Live on Gno.land · onyx-1</span>
     <h1 class="rv" style="margin-top:20px">Bots are cheap.<br><span class="lime">Humans who vouch</span><br>for each other are not.</h1>
     <p class="lead rv">An on-chain web of trust. Real people vouch for real people, and any Gno.land realm can ask one question before an airdrop, a vote or a reward: <b style="color:var(--ink)">is this a human?</b></p>
     <div class="ctas rv">
@@ -371,7 +371,7 @@ function demoCheck(a, out) {
 let demoTimer;
 function startDemo() {
   document.body.classList.add("demo"); $("#demobar").hidden = false; $("#net span").textContent = "Demo"; $("#netdot").className = "dot off";
-  $("#addr").placeholder = "Demo 14, Bot 2…"; $("#check .sub").textContent = "Try a demo name like Demo 20 or Bot 2. Answers come from the simulation, not the chain.";
+  $("#heroPill").innerHTML = '<i class="dot off"></i>Demo · simulated in your browser'; $("#addr").placeholder = "Demo 14, Bot 2…"; $("#check .sub").textContent = "Try a demo name like Demo 20 or Bot 2. Answers come from the simulation, not the chain.";
   demo = demo || buildDemo(); clearInterval(demoTimer); demo.shown = 0; demoRender(0);
   demoTimer = setInterval(() => { demo.shown = Math.min(demo.events.length, demo.shown + 2); demoRender(demo.shown); if (demo.shown >= demo.events.length) clearInterval(demoTimer); }, 700);
 }
