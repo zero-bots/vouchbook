@@ -5,8 +5,8 @@
 cd "$(dirname "$0")"
 ADDR=g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem
 case "$1" in
-  testnet) CHAIN=onyx-1;     RPC=https://rpc.onyx.testnets.gno.land:443 ;;
-  mainnet) CHAIN=gnoland-1;  RPC=https://rpc.gno.land:443 ;;
+  testnet) CHAIN=onyx-1;     RPC=https://rpc.onyx.testnets.gno.land:443; WEB=https://onyx.testnets.gno.land ;;
+  mainnet) CHAIN=gnoland-1;  RPC=https://rpc.gno.land:443; WEB=https://gno.land ;;
   *) echo "usage: deploy.sh testnet|mainnet [version] [packages]"; exit 1 ;;
 esac
 V=${2:-v2}; PKGS="${3:-vouchbook humanpoll}"
@@ -31,6 +31,7 @@ tx() {
   for try in $(seq 1 12); do
     printf '%s\n' "$PASS" | $GNOKEY maketx "$@" -gas-fee ${FEE}ugnot -chainid "$CHAIN" -remote "$RPC" -insecure-password-stdin vouchbook 2>&1 | tee /tmp/zb-deploy.log | grep -E "^OK!|Error|Data:|already exists" | head -3
     grep -q "^OK!" /tmp/zb-deploy.log && { sleep 8; return 0; }
+    [ -n "$CHECK" ] && grep -qiE "already exists|package already" /tmp/zb-deploy.log && { echo "Đã có trên chain."; return 0; }
     [ -n "$CHECK" ] && sleep 8 && live "$CHECK" && { echo "Đã lên chain."; return 0; }
     if grep -q "insufficient fee" /tmp/zb-deploy.log; then FEE=$((FEE * 2)); echo "Phí thấp, tăng phí lên ${FEE}ugnot và thử lại..."; continue; fi
     grep -qE "deadline exceeded|unable to send request|signature verification|status code|EOF|connection reset" /tmp/zb-deploy.log || return 1
@@ -38,7 +39,16 @@ tx() {
   done
   return 1
 }
-live() { $GNOKEY query vm/qpkgmeta_json -data "$1" -remote "$RPC" 2>/dev/null | grep -q '"status":"\(live\|inert\)"'; }
+# On chain? Asks the RPC (3 tries), then the gnoweb page, because the testnet RPC often times out.
+live() {
+  for i in 1 2 3; do
+    out=$($GNOKEY query vm/qpkgmeta_json -data "$1" -remote "$RPC" 2>/dev/null)
+    echo "$out" | grep -q '"status":"\(live\|inert\)"' && return 0
+    echo "$out" | grep -q '"status":"absent"' && break
+    sleep 3
+  done
+  [ "$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$WEB${1#gno.land}")" = 200 ]
+}
 for P in $PKGS; do
   # A timed-out broadcast may still land: skip a package that is already on chain.
   if live "gno.land/r/$ADDR/$P/$V"; then echo "== $P/$V đã có trên chain, bỏ qua =="; continue; fi
