@@ -25,13 +25,17 @@ tx() {
   for try in $(seq 1 12); do
     printf '%s\n' "$PASS" | $GNOKEY maketx "$@" -gas-fee 30000ugnot -chainid "$CHAIN" -remote "$RPC" -insecure-password-stdin vouchbook 2>&1 | tee /tmp/zb-deploy.log | grep -E "^OK!|Error|Data:|already exists" | head -3
     grep -q "^OK!" /tmp/zb-deploy.log && { sleep 8; return 0; }
-    grep -qE "deadline exceeded|unable to send request|signature verification" /tmp/zb-deploy.log || return 1
+    [ -n "$CHECK" ] && sleep 8 && live "$CHECK" && { echo "Đã lên chain."; return 0; }
+    grep -qE "deadline exceeded|unable to send request|signature verification|status code|EOF|connection reset" /tmp/zb-deploy.log || return 1
     echo "RPC chậm, thử lại sau 10 giây ($try/12)..."; sleep 10
   done
   return 1
 }
+live() { $GNOKEY query vm/qpkgmeta_json -data "$1" -remote "$RPC" 2>/dev/null | grep -q '"status":"\(live\|inert\)"'; }
 for P in $PKGS; do
-  tx "deploy gno.land/r/$ADDR/$P/$V on $CHAIN" addpkg -pkgpath "gno.land/r/$ADDR/$P/$V" -pkgdir "$B/$P" \
+  # A timed-out broadcast may still land: skip a package that is already on chain.
+  if live "gno.land/r/$ADDR/$P/$V"; then echo "== $P/$V đã có trên chain, bỏ qua =="; continue; fi
+  CHECK="gno.land/r/$ADDR/$P/$V" tx "deploy gno.land/r/$ADDR/$P/$V on $CHAIN" addpkg -pkgpath "gno.land/r/$ADDR/$P/$V" -pkgdir "$B/$P" \
      -gas-wanted 40000000 -max-deposit 100000000ugnot || { echo "Dừng: deploy $P lỗi."; exit 1; }
 done
 if [ "$DEMO" = 1 ] && [ "$1" = testnet ]; then
