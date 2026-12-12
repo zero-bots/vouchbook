@@ -2,7 +2,7 @@
 
 ## Should Gno.land apps check for real humans before airdrops?
 
-One human, one vote. Bots can call this realm all day; their votes bounce. Only addresses trusted in [Vouchbook](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v1) count.
+One human, one vote. Bots can call this realm all day; their votes bounce. Only addresses trusted in [Vouchbook](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v2) count.
 
 <gno-columns>
 <gno-frame>
@@ -32,6 +32,6 @@ One human, one vote. Bots can call this realm all day; their votes bounce. Only 
 </gno-form>
 
 > [!INFO] Not trusted yet?
-> Ask 2 trusted people to vouch for you in [Vouchbook](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v1). It takes one transaction each.
+> Ask 2 trusted people to vouch for you in [Vouchbook](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v2). It takes one transaction each.
 
-<gno-button href="/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v1" label="Open Vouchbook" variant="outline" />
+<gno-button href="/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v2" label="Open Vouchbook" variant="outline" />
