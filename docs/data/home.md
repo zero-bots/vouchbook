@@ -71,7 +71,7 @@ Only vouch for people you actually know. Your vouches are public.
 ## <gno-icon name="search" /> Check an address
 
 <gno-form path="check">
-  <gno-input name="addr" type="text" placeholder="g1… address to check" />
+  <gno-input name="addr" type="text" placeholder="g1… address or @username" />
 </gno-form>
 
 ## <gno-icon name="trophy" /> Top vouchers
@@ -89,7 +89,7 @@ _No vouches yet. Be the first!_
 Gate any action to likely humans with one import:
 
 ```go
-import "gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v1"
+import "gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v2"
 
 if !vouchbook.IsTrusted(caller) {
     panic("humans only")
@@ -101,7 +101,7 @@ Also available: `Hops(addr)` (distance from a seed) and `Vouchers(addr)`.
 <gno-columns>
 <gno-frame>
 
-**[<gno-icon name="chart-bar" /> Human poll](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v1)**
+**[<gno-icon name="chart-bar" /> Human poll](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v2)**
 
 A live poll only trusted humans can vote in. Built on Vouchbook.
 
