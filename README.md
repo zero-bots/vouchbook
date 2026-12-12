@@ -2,6 +2,8 @@
 
 A human web of trust on Gno.land. Bots are cheap; people who vouch for each other are not.
 
+![Vouchbook web app](.github/screenshot.png)
+
 - `Vouch(addr)` / `Unvouch(addr)`: a person vouches for another address. Each address has 3 vouches to give and cannot vouch for itself. Realms and scripts cannot vouch.
 - Trust flows only from a few **seed** addresses. You are **trusted** when 2 trusted people vouch for you, so a ring of new accounts vouching for each other never becomes trusted.
 - Any realm can use it: `vouchbook.IsTrusted(addr)`, `vouchbook.Hops(addr)`, `vouchbook.Vouchers(addr)`.
