@@ -34,6 +34,12 @@ header .wrap{display:flex;align-items:center;height:64px;gap:14px}
 nav{display:flex;gap:26px;margin-left:auto;font-size:14px;color:#C9CED6;font-weight:500}
 nav a:hover{color:var(--lime)}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid #2A313C;font-size:12px;color:var(--mute);background:#0E1116cc}
+.mode{display:inline-flex;border:1px solid #2A313C;border-radius:999px;padding:3px;gap:2px;font-size:12px}
+.mode a{padding:4px 12px;border-radius:999px;color:var(--mute)}.mode a.on{background:var(--lime);color:#000;font-weight:700}
+.demobar{position:fixed;inset:64px 0 auto;z-index:19;background:#2a2208;border-bottom:1px solid #ffc14555;color:#ffd77a;font-size:14px;text-align:center;padding:9px 16px}
+.demobar a{color:#fff;text-decoration:underline;margin-left:6px}.demobar button{margin-left:10px;background:none;border:1px solid #ffc14588;color:#ffd77a;border-radius:999px;padding:3px 12px;font:600 12px Inter;cursor:pointer}
+body.demo main{padding-top:40px}body.demo #net{display:none}
+@media (max-width:760px){.demobar{font-size:12.5px;padding:7px 12px}.demobar .long{display:none}}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #c6ff3d88;animation:pulse 2s infinite}
 .dot.off{background:var(--dim);animation:none}
 @keyframes pulse{70%{box-shadow:0 0 0 8px #c6ff3d00}100%{box-shadow:0 0 0 0 #c6ff3d00}}
@@ -106,9 +112,11 @@ footer a:hover{color:var(--lime)}
 <header id="hdr"><div class="wrap">
   <a class="logo" href="#top" aria-label="Vouchbook home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="#C6FF3D"/><path d="m10 16 4 4 8-8" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Vouchbook</a>
   <nav><a href="#how">How it works</a><a href="#check">Check</a><a href="#poll">Poll</a><a href="#build">Build</a></nav>
+  <span class="mode" role="group" aria-label="Data source"><a href="./" id="mLive">Live</a><a href="?demo=1" id="mDemo">Demo</a></span>
   <span class="pill" id="net"><i class="dot off" id="netdot"></i><span>Testnet</span></span>
 </div></header>
 
+<div class="demobar" id="demobar" hidden role="status">Demo<span class="long"> mode</span>: simulated people<span class="long"> in your browser</span>. <b>Not real users</b><span class="long">, nothing is on chain</span>.<button id="replay">Replay</button><a href="./">Live data</a></div>
 <main id="top">
 <div class="wrap hero">
   <div>
@@ -180,7 +188,7 @@ footer a:hover{color:var(--lime)}
   <h2 class="sh rv">Gate anything to humans</h2>
   <p class="sub rv">One import. Works in any realm.</p>
   <div class="rv" style="max-width:760px;margin:30px auto 0">
-<pre id="code"><button class="btn sm ghost copy" id="copy">Copy</button><span class="k">import</span> <span class="s" id="imp">"gno.land/r/…/vouchbook/v1"</span>
+<pre id="code"><button class="btn sm ghost copy" id="copy">Copy</button><span class="k">import</span> <span class="s" id="imp">"gno.land/r/…/vouchbook/v2"</span>
 
 <span class="k">func</span> Claim(cur realm) {
     caller := cur.Previous().Address()
@@ -205,7 +213,8 @@ footer a:hover{color:var(--lime)}
 
 <script>
 const OWNER = "g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem";
-const VB = `gno.land/r/${OWNER}/vouchbook/v1`, POLL = `gno.land/r/${OWNER}/humanpoll/v1`;
+// humanpoll stays on v1 until humanpoll/v2 is deployed.
+const VB = `gno.land/r/${OWNER}/vouchbook/v2`, POLL = `gno.land/r/${OWNER}/humanpoll/v1`;
 const WEB = "https://onyx.testnets.gno.land";
 const RPCS = ["https://rpc.onyx.testnets.gno.land:443", "https://rpc.latest.testnets.gno.land:443"];
 const $ = s => document.querySelector(s);
@@ -213,9 +222,9 @@ const short = a => a.length > 14 ? a.slice(0, 8) + "…" + a.slice(-4) : a;
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const isAddr = a => /^g1[02-9ac-hj-np-z]{38}$/.test(a);
 
-$("#vouchBtn").href = `${WEB}/r/${OWNER}/vouchbook/v1$help&func=Vouch`;
+$("#vouchBtn").href = `${WEB}/r/${OWNER}/vouchbook/v2$help&func=Vouch`;
 $("#voteBtn").href = `${WEB}/r/${OWNER}/humanpoll/v1$help&func=Vote`;
-$("#realmLink").href = `${WEB}/r/${OWNER}/vouchbook/v1`;
+$("#realmLink").href = `${WEB}/r/${OWNER}/vouchbook/v2`;
 $("#imp").textContent = `"${VB}"`;
 
 // Render a realm path through the chain's RPC (vm/qrender), trying each RPC with a timeout.
@@ -280,6 +289,7 @@ function showPoll(md) {
 }
 async function check(a) {
   const out = $("#result"); a = a.trim();
+  if (DEMO) return demoCheck(a, out);
   if (!isAddr(a)) { out.className = "result no"; out.innerHTML = "<h4>Not a Gno address</h4>Paste an address that starts with g1."; return; }
   out.className = "result"; out.textContent = "Asking the chain…";
   try {
@@ -291,7 +301,7 @@ async function check(a) {
     out.innerHTML = `<h4>${trusted ? "✓ Trusted human" : "Not trusted yet"}</h4>` +
       (trusted ? (hops ? `${hops} hop(s) from a seed.` : "A seed: one of the roots of trust.") : "Needs 2 trusted people to vouch for this address.") +
       `<br><span class="mute">Vouched for by ${vs.length ? vs.map(short).join(", ") : "nobody yet"}.</span>` +
-      `<br><a class="lime" href="${WEB}/r/${OWNER}/vouchbook/v1:${a}" target="_blank" rel="noopener">See it on Gno.land →</a>`;
+      `<br><a class="lime" href="${WEB}/r/${OWNER}/vouchbook/v2:${a}" target="_blank" rel="noopener">See it on Gno.land →</a>`;
   } catch (e) { out.className = "result no"; out.textContent = "The testnet didn't answer. Try again in a moment."; }
 }
 $("#checkForm").addEventListener("submit", e => { e.preventDefault(); check($("#addr").value); });
@@ -299,6 +309,73 @@ document.addEventListener("click", e => { const a = e.target.closest("[data-a]")
 $("#copy").addEventListener("click", () => {
   navigator.clipboard?.writeText($("#code").innerText.replace(/^Copy\s*/, "")).then(() => { const t = $("#toast"); t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1400); });
 });
+
+// ---- Demo mode (?demo=1): a simulated network, computed in the browser with the realm's own rules. ----
+// Nothing here is on chain and none of these are real people; the banner says so on every screen.
+const DEMO = new URLSearchParams(location.search).has("demo");
+$(DEMO ? "#mDemo" : "#mLive").classList.add("on");
+let demo;
+function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function buildDemo() {
+  const r = rng(7), SEEDS = 12, PEOPLE = 36, BOTS = 6, MAX = 3, NEED = 2;
+  const name = i => i < SEEDS + PEOPLE ? `Demo ${i + 1}` : `Bot ${i - SEEDS - PEOPLE + 1}`;
+  const H = SEEDS + PEOPLE, N = H + BOTS, given = Array(N).fill(0), events = [];
+  const trusted = new Set([...Array(SEEDS).keys()]);
+  // People join in order; each asks trusted people who still have vouches left. A few only find one voucher.
+  for (let p = SEEDS; p < SEEDS + PEOPLE; p++) {
+    const want = r() < 0.17 ? 1 : NEED;
+    const pool = [...trusted].filter(v => given[v] < MAX).sort(() => r() - 0.5).slice(0, want);
+    for (const v of pool) { given[v]++; events.push([v, p]); }
+    if (pool.length >= NEED) trusted.add(p);
+  }
+  // The bot ring vouches for itself as hard as it can.
+  const bots = [...Array(BOTS).keys()].map(i => SEEDS + PEOPLE + i);
+  bots.forEach((b, i) => [1, 2].forEach(k => events.push([b, bots[(i + k) % BOTS]])));
+  // Human vouches stay in the order they happened; the bot ring's vouches are mixed in along the way.
+  const human = events.filter(e => e[0] < H), botEv = events.filter(e => e[0] >= H), order = [];
+  human.forEach((e, i) => { order.push(e); if (i % 5 === 4 && botEv.length) order.push(botEv.shift()); });
+  return { N, H, SEEDS, BOTS, NEED, name, events: order.concat(botEv) };
+}
+function demoState(k) {
+  const { N, SEEDS, NEED, events } = demo, got = Array.from({ length: N }, () => []), hop = Array(N).fill(-1);
+  for (let i = 0; i < SEEDS; i++) hop[i] = 0;
+  for (const [v, p] of events.slice(0, k)) got[p].push(v);
+  for (let changed = true; changed;) { changed = false;
+    for (let p = SEEDS; p < N; p++) { if (hop[p] >= 0) continue; const t = got[p].filter(v => hop[v] >= 0); if (t.length >= NEED) { hop[p] = 1 + Math.max(...t.map(v => hop[v])); changed = true; } } }
+  return { got, hop };
+}
+function demoRender(k) {
+  const { hop } = demoState(k), ev = demo.events.slice(0, k), nm = demo.name;
+  countUp($("[data-k=humans]"), hop.filter(h => h >= 0).length); countUp($("[data-k=vouches]"), ev.length); countUp($("[data-k=seeds]"), demo.SEEDS);
+  const brought = {}; ev.forEach(([v, p]) => { if (hop[p] > 0) brought[v] = (brought[v] || 0) + 1; });
+  const top = Object.entries(brought).sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 5);
+  const dl = i => `<a href="#check" data-a="${nm(+i)}">${nm(+i)}</a>`;
+  $("#board").innerHTML = top.length ? `<table class="tbl">${top.map(([v, n], i) => `<tr><td class="mono">#${i + 1}</td><td>${dl(v)}</td><td>${n} humans</td></tr>`).join("")}</table>` : `<p class="empty">No vouches yet.</p>`;
+  $("#feed").innerHTML = ev.slice(-8).reverse().map(([v, p], i) => `<li style="animation-delay:${i * 40}ms">${dl(v)}<span>vouched for</span>${dl(p)}${p >= demo.H ? ' <span class="mute">(bot ring, no trust)</span>' : ""}</li>`).join("") || `<li class="mute">Starting…</li>`;
+  // Poll: every trusted human votes; each bot tries too and bounces.
+  const voters = hop.map((h, i) => [h, i]).filter(([h]) => h >= 0), y = voters.filter(([, i]) => (i * 7) % 10 < 6).length, n = voters.length - y;
+  $("#pq").textContent = "Demo poll: should airdrops ask Vouchbook first?";
+  const t = y + n, py = t ? Math.round(y * 100 / t) : 0;
+  $("#py").textContent = `${y} · ${py}%`; $("#pn").textContent = `${n} · ${t ? 100 - py : 0}%`; $("#pyf").style.width = py + "%"; $("#pnf").style.width = (t ? 100 - py : 0) + "%";
+  $("#voteBtn").textContent = `${demo.BOTS} bot votes bounced`; $("#voteBtn").removeAttribute("href");
+}
+function demoCheck(a, out) {
+  const i = [...Array(demo.N).keys()].find(j => demo.name(j).toLowerCase() === a.toLowerCase().replace(/\s+/g, " "));
+  if (i == null) { out.className = "result no"; out.innerHTML = "<h4>Not in the demo</h4>Try Demo 1 to Demo 48, or Bot 1 to Bot 6."; return; }
+  const { got, hop } = demoState(demo.shown), h = hop[i], by = got[i].map(demo.name);
+  out.className = "result " + (h >= 0 ? "ok" : "no");
+  out.innerHTML = `<h4>${h >= 0 ? "✓ Trusted human" : "Not trusted"} <span class="mute">(demo)</span></h4>` +
+    (h === 0 ? "A seed: one of the roots of trust." : h > 0 ? `${h} hop(s) from a seed.` : i >= demo.H ? "Part of the bot ring: its vouches only come from other bots, so trust never reaches it." : "Needs 2 trusted people to vouch for this person.") +
+    `<br><span class="mute">Vouched for by ${by.length ? by.join(", ") : "nobody yet"}.</span>`;
+}
+let demoTimer;
+function startDemo() {
+  document.body.classList.add("demo"); $("#demobar").hidden = false; $("#net span").textContent = "Demo"; $("#netdot").className = "dot off";
+  $("#addr").placeholder = "Demo 14, Bot 2…"; $("#check .sub").textContent = "Try a demo name like Demo 20 or Bot 2. Answers come from the simulation, not the chain.";
+  demo = demo || buildDemo(); clearInterval(demoTimer); demo.shown = 0; demoRender(0);
+  demoTimer = setInterval(() => { demo.shown = Math.min(demo.events.length, demo.shown + 2); demoRender(demo.shown); if (demo.shown >= demo.events.length) clearInterval(demoTimer); }, 700);
+}
+$("#replay").addEventListener("click", startDemo);
 
 // Header and scroll reveal.
 addEventListener("scroll", () => $("#hdr").classList.toggle("solid", scrollY > 20), { passive: true });
@@ -338,8 +415,11 @@ document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay =
   build(); addEventListener("resize", build); requestAnimationFrame(frame);
 })();
 
-loadHome(); loadPoll();
-setInterval(() => { if (!document.hidden) { loadHome(); loadPoll(); } }, 30000);
+if (DEMO) startDemo();
+else {
+  loadHome(); loadPoll();
+  setInterval(() => { if (!document.hidden) { loadHome(); loadPoll(); } }, 30000);
+}
 </script>
 </body>
 </html>
