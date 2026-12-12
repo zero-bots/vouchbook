@@ -10,6 +10,7 @@ A human web of trust on Gno.land. Bots are cheap; people who vouch for each othe
 ## Live
 
 - Web app: https://vouchbook.zerobots.network/ (live data from the chain; snapshot fallback updated by a GitHub Action)
+- Demo video (1:47): https://youtu.be/ASIN4c9AICI
 - Testnet (onyx-1): https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v2 and https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v2
 - Mainnet (gnoland-1): coming soon
 
