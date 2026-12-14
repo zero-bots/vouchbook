@@ -6,6 +6,8 @@ A human web of trust on Gno.land. Bots are cheap; people who vouch for each othe
 
 - `Vouch(addr)` / `Unvouch(addr)`: a person vouches for another address. Each address has 3 vouches to give and cannot vouch for itself. Realms and scripts cannot vouch.
 - Trust flows only from a few **seed** addresses. You are **trusted** when 2 trusted people vouch for you, so a ring of new accounts vouching for each other never becomes trusted.
+- Trust stops **4 steps** from a seed (`MaxHops`), so even humans who collude can only lift a small, bounded group (tested: 12 bots at most from 2 colluding seeds, `z_9_collusion`).
+- The admin role (adding or removing seeds) can move to a fresh key with `SetOwner(addr)`; `Owner()` shows who holds it.
 - Any realm can use it: `vouchbook.IsTrusted(addr)`, `vouchbook.Hops(addr)`, `vouchbook.Vouchers(addr)`.
 - `humanpoll` is a small example: a poll only trusted people can vote in.
 
@@ -21,7 +23,7 @@ Pages in gnoweb: `/r/<ns>/vouchbook` (home) and `/r/<ns>/vouchbook:<g1 address>`
 
 ## Deploy
 
-`bash ./deploy.sh testnet|mainnet [packages]` signs with the local gnokey key named `vouchbook` (gnokey asks for its password).
+`bash ./deploy.sh testnet|mainnet [version] [packages]` signs with the local gnokey key named `vouchbook` (gnokey asks for its password). `NEW_OWNER=g1...` hands the admin role to that address right after deploy; `DEMO=1` (testnet only) adds the labelled demo accounts.
 
 ## Develop
 

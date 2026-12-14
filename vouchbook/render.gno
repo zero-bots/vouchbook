@@ -44,7 +44,7 @@ func Render(path string) string {
 	b.WriteString("## <gno-icon name=\"rocket\" /> How it works\n\n<gno-columns>\n\n")
 	b.WriteString("**1. Seeds start it**\n\nA few addresses already known to be human are the roots of trust.\n\n<gno-columns-sep>\n\n")
 	b.WriteString(ufmt.Sprintf("**2. Humans vouch**\n\nEach person has **%d** vouches to give. You can't vouch for yourself, and bots or scripts can't vouch at all.\n\n<gno-columns-sep>\n\n", MaxVouches))
-	b.WriteString(ufmt.Sprintf("**3. Trust spreads**\n\n**%d** trusted vouches make you trusted. Take a vouch back and the trust that depended on it falls away.\n\n</gno-columns>\n\n", Threshold))
+	b.WriteString(ufmt.Sprintf("**3. Trust spreads**\n\n**%d** trusted vouches make you trusted, up to **%d** steps from a seed. Take a vouch back and the trust that depended on it falls away.\n\n</gno-columns>\n\n", Threshold, MaxHops))
 	b.WriteString("> [!TIP] Why bot farms lose\n> A ring of 1,000 fresh wallets vouching for each other stays at **zero** trust. Trust only flows from the seeds, so fake accounts have nothing to grow from.\n\n")
 
 	// actions
@@ -175,5 +175,5 @@ func link(a address) string { return "[" + name(a) + "](" + realmPath() + ":" + 
 // Version is the path suffix this code is deployed under; deploy.sh sets it.
 const Version = "v1"
 
-func realmPath() string { return "/r/" + owner.String() + "/vouchbook/" + Version }
-func pollPath() string  { return "/r/" + owner.String() + "/humanpoll/" + Version }
+func realmPath() string { return "/r/" + deployer.String() + "/vouchbook/" + Version }
+func pollPath() string  { return "/r/" + deployer.String() + "/humanpoll/" + Version }

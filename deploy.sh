@@ -1,6 +1,7 @@
 #!/bin/bash
 # Deploy vouchbook/<V> then humanpoll/<V> with the "vouchbook" gnokey key. Asks for the key password once, without showing it.
 # Usage (from PowerShell): wsl -d Ubuntu --cd <this folder> -- bash ./deploy.sh testnet|mainnet [version] [packages]
+# Optional: NEW_OWNER=g1... moves the admin role to that address after deploy.
 # Optional: DEMO=1 also funds the testnet demo accounts listed in demo.txt and adds the demo seed (testnet only).
 cd "$(dirname "$0")"
 ADDR=g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem
@@ -55,6 +56,10 @@ for P in $PKGS; do
   CHECK="gno.land/r/$ADDR/$P/$V" tx "deploy gno.land/r/$ADDR/$P/$V on $CHAIN" addpkg -pkgpath "gno.land/r/$ADDR/$P/$V" -pkgdir "$B/$P" \
      -gas-wanted 40000000 -max-deposit 100000000ugnot || { echo "Dừng: deploy $P lỗi."; exit 1; }
 done
+# Optional: NEW_OWNER=g1... hands the admin role to a fresh key right after deploy.
+if [ -n "$NEW_OWNER" ]; then
+  tx "SetOwner $NEW_OWNER" call -pkgpath "gno.land/r/$ADDR/vouchbook/$V" -func SetOwner -args "$NEW_OWNER" -gas-wanted 20000000 || echo "SetOwner lỗi: chạy lại với NEW_OWNER."
+fi
 if [ "$DEMO" = 1 ] && [ "$1" = testnet ]; then
   while read -r name addr role; do
     [ -z "$addr" ] && continue
