@@ -6,8 +6,9 @@
 |---|---|
 | **Mainnet (gnoland-1)** | coming before 18 Dec (link here) |
 | **Web app** | https://vouchbook.zerobots.network |
-| **Vouchbook realm (testnet v2)** | https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v2 |
-| **Human poll realm (testnet v2)** | https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v2 |
+| **Vouchbook realm (testnet v3)** | https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3 |
+| **Human poll realm (testnet v3)** | https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v3 |
+| **Vouchbook realm (mainnet v3, pending gno.land approval)** | https://gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3 |
 | **Demo mode** | https://vouchbook.zerobots.network/?demo=1 (simulated, not real users) |
 | **Source (MIT)** | https://github.com/zero-bots/vouchbook |
 | **Video (1:47)** | https://youtu.be/ASIN4c9AICI |
@@ -45,7 +46,7 @@ Trust only flows **out of the seeds**. A ring of fresh accounts vouching for eac
 Any realm can ask Vouchbook with one call:
 
 ```go
-import "gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v2"
+import "gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3"
 
 func Claim(cur realm) {
     who := cur.Previous().Address()
