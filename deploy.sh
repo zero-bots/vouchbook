@@ -58,14 +58,14 @@ for P in $PKGS; do
 done
 # Optional: NEW_OWNER=g1... hands the admin role to a fresh key right after deploy.
 if [ -n "$NEW_OWNER" ]; then
-  tx "SetOwner $NEW_OWNER" call -pkgpath "gno.land/r/$ADDR/vouchbook/$V" -func SetOwner -args "$NEW_OWNER" -gas-wanted 20000000 || echo "SetOwner lỗi: chạy lại với NEW_OWNER."
+  tx "SetOwner $NEW_OWNER" call -pkgpath "gno.land/r/$ADDR/vouchbook/$V" -func SetOwner -args "$NEW_OWNER" -gas-wanted 20000000 -max-deposit 10000000ugnot || echo "SetOwner lỗi: chạy lại với NEW_OWNER."
 fi
 if [ "$DEMO" = 1 ] && [ "$1" = testnet ]; then
   while read -r name addr role; do
     [ -z "$addr" ] && continue
-    tx "send 3 GNOT to demo $name" send -send 3000000ugnot -to "$addr" -gas-wanted 200000 || true
-    [ "$role" = seed ] && tx "add seed $name" call -pkgpath "gno.land/r/$ADDR/vouchbook/$V" -func AddSeed -args "$addr" -gas-wanted 20000000 || true
-    [ "$role" = owner-vouch ] && tx "vouch for $name" call -pkgpath "gno.land/r/$ADDR/vouchbook/$V" -func Vouch -args "$addr" -gas-wanted 20000000 || true
+    tx "send 3 GNOT to demo $name" send -send 3000000ugnot -to "$addr" -gas-wanted 2000000 || true
+    [ "$role" = seed ] && tx "add seed $name" call -pkgpath "gno.land/r/$ADDR/vouchbook/$V" -func AddSeed -args "$addr" -gas-wanted 20000000 -max-deposit 10000000ugnot || true
+    [ "$role" = owner-vouch ] && tx "vouch for $name" call -pkgpath "gno.land/r/$ADDR/vouchbook/$V" -func Vouch -args "$addr" -gas-wanted 20000000 -max-deposit 10000000ugnot || true
   done < demo.txt
 fi
 rm -rf "$B"

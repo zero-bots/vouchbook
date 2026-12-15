@@ -5,7 +5,7 @@ V=${1:-v2}; R=gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem
 addr() { $G list -home $H | grep " $1 " | grep -o 'g1[0-9a-z]*' | head -1; }
 call() { # who pkg func [arg]
   for try in $(seq 1 12); do
-    printf '%s\n' "$P" | $G maketx call -pkgpath "$R/$2/$V" -func $3 ${4:+-args $4} -gas-fee 30000ugnot -gas-wanted 20000000 \
+    printf '%s\n' "$P" | $G maketx call -pkgpath "$R/$2/$V" -func $3 ${4:+-args $4} -gas-fee 30000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot \
       -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -insecure-password-stdin -home $H $1 > /tmp/zb-demo.log 2>&1
     if grep -q "^OK!" /tmp/zb-demo.log; then echo "OK   $1 $3 $4"; sleep 6; return; fi
     if grep -qE "deadline exceeded|unable to send|signature verification" /tmp/zb-demo.log; then sleep 15; continue; fi
