@@ -7,22 +7,22 @@ One human, one vote. Bots can call this realm all day; their votes bounce. Only 
 <gno-columns>
 <gno-frame>
 
-### Yes: 0
+### Yes: 2
 
-`░░░░░░░░░░░░░░░░░░░░` 0%
+`█████████████░░░░░░░` 66%
 
 </gno-frame>
 <gno-columns-sep>
 <gno-frame>
 
-### No: 0
+### No: 1
 
-`░░░░░░░░░░░░░░░░░░░░` 0%
+`██████░░░░░░░░░░░░░░` 33%
 
 </gno-frame>
 </gno-columns>
 
-**0** verified human vote(s) so far.
+**3** verified human vote(s) so far.
 
 ## <gno-icon name="check-circle" /> Cast your vote
 

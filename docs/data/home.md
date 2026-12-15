@@ -12,7 +12,7 @@ An on-chain **web of trust** for Gno.land. Real people vouch for real people, an
 <gno-columns>
 <gno-frame>
 
-### <gno-icon name="users" /> 1
+### <gno-icon name="users" /> 5
 
 **Trusted humans**
 
@@ -20,7 +20,7 @@ An on-chain **web of trust** for Gno.land. Real people vouch for real people, an
 <gno-columns-sep>
 <gno-frame>
 
-### <gno-icon name="lightning" /> 0
+### <gno-icon name="lightning" /> 12
 
 **Vouches made**
 
@@ -28,7 +28,7 @@ An on-chain **web of trust** for Gno.land. Real people vouch for real people, an
 <gno-columns-sep>
 <gno-frame>
 
-### <gno-icon name="shield" /> 1
+### <gno-icon name="shield" /> 2
 
 **Seeds of trust**
 
@@ -78,11 +78,27 @@ Only vouch for people you actually know. Your vouches are public.
 
 People who brought the most trusted humans in.
 
-_No one yet. Vouch for someone you know and top the board._
+| # | Human | Trusted humans vouched for |
+|---|---|---|
+| 1 | [g1mjtxc6…6aem](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem) | 2 |
+| 2 | [g1yxnc6x…8v4x](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1yxnc6xagwcx5n90g7ktvfjlxjhk6hvswkj8v4x) | 2 |
+| 3 | [g1c786dk…tykc](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1c786dk57rcu4an7ezmsqfz4cyk7naknl8rtykc) | 1 |
+| 4 | [g1yal23p…knwf](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1yal23p52sf03lyk846gsgq4asyvv7q7cjeknwf) | 1 |
 
 ## <gno-icon name="clock" /> Latest vouches
 
-_No vouches yet. Be the first!_
+| From | | To |
+|---|---|---|
+| [g10n0epk…7njx](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g10n0epkl7dhwer8lv4xczqkauc3sqv799397njx) | → | [g1044yg2…226c](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1044yg2n5453x7yl98g8pfjrzxv8rnc7uwp226c) |
+| [g1044yg2…226c](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1044yg2n5453x7yl98g8pfjrzxv8rnc7uwp226c) | → | [g1erjn8f…uh4y](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1erjn8fcn4xryxkk89xlkq0nwhyhtyhernpuh4y) |
+| [g1erjn8f…uh4y](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1erjn8fcn4xryxkk89xlkq0nwhyhtyhernpuh4y) | → | [g10n0epk…7njx](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g10n0epkl7dhwer8lv4xczqkauc3sqv799397njx) |
+| [g10n0epk…7njx](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g10n0epkl7dhwer8lv4xczqkauc3sqv799397njx) | → | [g1erjn8f…uh4y](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1erjn8fcn4xryxkk89xlkq0nwhyhtyhernpuh4y) |
+| [g1044yg2…226c](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1044yg2n5453x7yl98g8pfjrzxv8rnc7uwp226c) | → | [g10n0epk…7njx](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g10n0epkl7dhwer8lv4xczqkauc3sqv799397njx) |
+| [g1erjn8f…uh4y](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1erjn8fcn4xryxkk89xlkq0nwhyhtyhernpuh4y) | → | [g1044yg2…226c](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1044yg2n5453x7yl98g8pfjrzxv8rnc7uwp226c) |
+| [g1c786dk…tykc](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1c786dk57rcu4an7ezmsqfz4cyk7naknl8rtykc) | → | [g10zs0qq…afdm](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g10zs0qqq4eszfjp6s87552l8jmz2qepemgrafdm) |
+| [g1yal23p…knwf](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1yal23p52sf03lyk846gsgq4asyvv7q7cjeknwf) | → | [g10zs0qq…afdm](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g10zs0qqq4eszfjp6s87552l8jmz2qepemgrafdm) |
+| [g1yxnc6x…8v4x](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1yxnc6xagwcx5n90g7ktvfjlxjhk6hvswkj8v4x) | → | [g1c786dk…tykc](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1c786dk57rcu4an7ezmsqfz4cyk7naknl8rtykc) |
+| [g1yxnc6x…8v4x](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1yxnc6xagwcx5n90g7ktvfjlxjhk6hvswkj8v4x) | → | [g1yal23p…knwf](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3:g1yal23p52sf03lyk846gsgq4asyvv7q7cjeknwf) |
 
 ## <gno-icon name="code-outline" /> Build on it
 
