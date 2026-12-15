@@ -53,7 +53,7 @@ Each person has **3** vouches to give. You can't vouch for yourself, and bots or
 
 **3. Trust spreads**
 
-**2** trusted vouches make you trusted. Take a vouch back and the trust that depended on it falls away.
+**2** trusted vouches make you trusted, up to **4** steps from a seed. Take a vouch back and the trust that depended on it falls away.
 
 </gno-columns>
 
@@ -89,7 +89,7 @@ _No vouches yet. Be the first!_
 Gate any action to likely humans with one import:
 
 ```go
-import "gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v2"
+import "gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3"
 
 if !vouchbook.IsTrusted(caller) {
     panic("humans only")
@@ -101,7 +101,7 @@ Also available: `Hops(addr)` (distance from a seed) and `Vouchers(addr)`.
 <gno-columns>
 <gno-frame>
 
-**[<gno-icon name="chart-bar" /> Human poll](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v2)**
+**[<gno-icon name="chart-bar" /> Human poll](/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v3)**
 
 A live poll only trusted humans can vote in. Built on Vouchbook.
 
