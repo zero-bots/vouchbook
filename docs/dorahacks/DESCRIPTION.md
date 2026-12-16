@@ -8,7 +8,8 @@
 | **Web app** | https://vouchbook.zerobots.network |
 | **Vouchbook realm (testnet v3)** | https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3 |
 | **Human poll realm (testnet v3)** | https://onyx.testnets.gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v3 |
-| **Vouchbook realm (mainnet v3, pending gno.land approval)** | https://gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3 |
+| **Vouchbook realm (mainnet v3)** | https://gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/vouchbook/v3 |
+| **Human poll realm (mainnet v3)** | https://gno.land/r/g1mjtxc6tke0jftdpymc2m74ecjhqs5a27676aem/humanpoll/v3 |
 | **Demo mode** | https://vouchbook.zerobots.network/?demo=1 (simulated, not real users) |
 | **Source (MIT)** | https://github.com/zero-bots/vouchbook |
 | **Video (1:47)** | https://youtu.be/ASIN4c9AICI |
